@@ -101,7 +101,17 @@ def backtracking():
     return False, visitingStack
 
 
+def display_maze(visited):
 
+    photo = myMaze.copy()
+
+    for row, column in visited:
+        photo[row][column] = 2
+
+    matplt.imshow(photo, cmap="viridis", vmin=0, vmax=2)
+    matplt.title("Backtracking - Visited Squares")
+    matplt.show()
+    
 
 
 
