@@ -111,7 +111,31 @@ def display_maze(visited):
     matplt.imshow(photo, cmap="viridis", vmin=0, vmax=2)
     matplt.title("Backtracking - Visited Squares")
     matplt.show()
-    
+
+def las_vegas():
+
+    present = starting
+    visited = [starting]
+    steps = 0
+
+    while steps < 200:
+
+        if present == ending:
+            return True, Visited
+
+        movements = possible_moves(present)
+
+        if len(movements) == 0:
+            break
+
+        present = random.choice(movements)
+
+        Visited.append(present)
+
+        steps = steps + 1
+
+    return current == ending, Visited
+
 
 
 
