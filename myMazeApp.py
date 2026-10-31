@@ -50,6 +50,27 @@ print("Entrance:", starting)
 print("Exit:", ending)
 
 
+# Track movements
+def posssible_moves(location):
+    row, column = location
+
+    navigation = [
+        (row - 1, column),
+        (row + 1, column),
+        (row, column - 1),
+        (row, column + 1)]
+
+    movements = []
+
+    for r, c in navigation:
+        if 0 <= r < 21 and 0 <= c < 21:
+            if myMaze[r][c] == 1:
+                movements.append((r, c))
+
+    return movements
+
+print("Starting location:", starting)
+print("Possible movements:", possible_moves(start))
 
 
 
