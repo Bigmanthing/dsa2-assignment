@@ -51,8 +51,9 @@ print("Exit:", ending)
 
 
 # Track movements
-def possible_moves(location):
-    row, column = location
+def possible_moves(position):
+    
+    row, column = position
 
     navigation = [
         (row - 1, column),
@@ -75,14 +76,15 @@ print("Possible movements:", possible_moves(starting))
 
 def backtracking():
 
-    startingStack = (starting)
-    visitingStack = (starting)
+    startingStack = [starting]
+    visitingStack = [starting]
 
     while len(startingStack) > 0:
         present = startingStack[-1]
 
         if present == ending:
             return True, visitingStack
+
 
         movements = possible_moves(present)
         found = False
@@ -121,7 +123,7 @@ def las_vegas():
     while steps < 200:
 
         if present == ending:
-            return True, Visited
+            return True, visited
 
         movements = possible_moves(present)
 
@@ -130,11 +132,35 @@ def las_vegas():
 
         present = random.choice(movements)
 
-        Visited.append(present)
+        visited.append(present)
 
         steps = steps + 1
 
-    return current == ending, Visited
+    return present == ending, visited
+
+
+
+# User interaction, get user to choose an algorithm
+print("1. Backtracking")
+print("2. Las Vegas")
+
+userChoice = input("Please choose an algorithm: ")
+
+if userChoice == "1":
+    success, visited = backtracking()
+    print("Backtracking success:", success)
+    print("Squares visited:", len(visited))
+    display_maze(visited)
+
+elif userChoice == "2":
+    success, visited = las_vegas()  
+    print("Las Vegas success:", success)
+    print("Steps taken:", len(visited) - 1)
+    print("Unique squares visited: ", len(set(visited)))
+    display_maze(visited)
+
+else:
+    print("invalid choice, please choose option 1 or 2")
 
 
 
