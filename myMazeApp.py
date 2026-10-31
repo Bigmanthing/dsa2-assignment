@@ -51,7 +51,7 @@ print("Exit:", ending)
 
 
 # Track movements
-def posssible_moves(location):
+def possible_moves(location):
     row, column = location
 
     navigation = [
@@ -70,7 +70,62 @@ def posssible_moves(location):
     return movements
 
 print("Starting location:", starting)
-print("Possible movements:", possible_moves(start))
+print("Possible movements:", possible_moves(starting))
+
+
+def backtracking():
+
+    startingStack = (starting)
+    visitingStack = (starting)
+
+    while len(startingStack) > 0:
+        present = startingStack[-1]
+
+        if present == ending:
+            return True, visitingStack
+
+        movements = possible_moves(present)
+        found = False
+
+        for move in movements:
+
+            if move not in visitingStack:
+                startingStack.append(move)
+                visitingStack.append(move)
+                found = True
+                break
+
+        if found == False:
+            startingStack.pop()
+
+    return False, visitingStack
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
