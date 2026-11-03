@@ -15,7 +15,7 @@ def MyMinimumSpanningTree(myGraph):
 
     print("\nBuilding Minimum Spanning Tree")
 
-    # ensure that no loops are present
+    # ensure that no cycles are present
     for a, b, data in myEdges:
 
         weight = data["weight"]
@@ -34,12 +34,12 @@ def MyMinimumSpanningTree(myGraph):
     return MST
 
 
-# Display original graph before apply MST algorithm
+# Display graphs
 def display_original_graph(myGraph, MST, title):
 
     nodePosition = netx.spring_layout(myGraph, seed=42)
 
-    matplot.figure(figsize=(12,5)
+    matplot.figure(figsize=(12,5))
 
     # display original
     matplot.subplot(1, 2, 1)
@@ -108,6 +108,34 @@ myGraph3.add_weighted_edges_from([("A", "B", 6),
     ("E", "G", 11),
     ("F", "G", 2)])
 
+
+# Display all three graphs
+graphs = [myGraph1, myGraph2, myGraph3]
+
+for i in range(3):
+    Graph = graphs[i]
+
+    print("\n")
+    print("GRAPH", i + 1)
+    print("\n")
+
+    print("Number of Nodes:", Graph.number_of_nodes())
+    print("Number of Edges:", Graph.number_of_edges())
+
+    if netx.is_connected(Graph):
+
+        MST = MyMinimumSpanningTree(Graph)
+        print("Number if MST edges:", MST.number_of_edges())
+        print("Total weight:", MST.size(weight="weight"))
+
+        display_original_graph(Graph, MST, "Graph" + str(i + 1))
+
+    else:
+        print("This is not a connected graph")
+        
+        
+                   
+                   
 
 
 
