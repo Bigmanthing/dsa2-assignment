@@ -45,8 +45,28 @@ print("Colors: ", yourColors)
 print("Visited Indexes:", follow_instructions(yourColors))
 
 
+# Generate two random color lists to testing
+
+myColors = ["blue","red","green"]
+
+colorGen1 = []
+colorGen2 = []
+
+for i in range(8):
+    colorGen1.append(random.choice(myColors))
+    colorGen2.append(random.choice(myColors))
 
 
+# colorGen1 output
+print("\n")
+print("My First Colors:", colorGen1)
+print("Visited Indexes:", follow_instructions(colorGen1))
+
+
+# colorGen2 output
+print("\n")
+print("My Second Colors:", colorGen2)
+print("Visited Indexes:", follow_instructions(colorGen2))
 
 
 
