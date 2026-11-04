@@ -1,4 +1,5 @@
 # DSA2 - RECURSION
+
 import random
 
 def follow_instructions(instructions: list[str]) -> list[int]:
@@ -6,7 +7,7 @@ def follow_instructions(instructions: list[str]) -> list[int]:
     visited = []
 
     # Recursive function
-    def following(myStr):
+    def following(index):
 
         # test index
         if index >= len(instructions):
@@ -14,16 +15,16 @@ def follow_instructions(instructions: list[str]) -> list[int]:
 
         visited.append(index)
 
-        colour = instructions[index]
+        color = instructions[index]
 
-        if colour == "green":
+        if color == "green":
             next_index = index + 1
 
-        elif colour == "red":
-            next_index
+        elif color == "red":
+            next_index = 2 * index +1
 
         elif color == "blue":
-            next_index = len(instruction)
+            next_index = len(instructions)
 
             for i in range(index + 1, len(instructions)):
                 if instructions[i] == "blue":
@@ -36,3 +37,40 @@ def follow_instructions(instructions: list[str]) -> list[int]:
     following(0)
 
     return visited
+
+# Test recursion function
+yourColors = ["blue","green","red","blue","green","red"]
+
+print("Colors: ", yourColors)
+print("Visited Indexes:", follow_instructions(yourColors))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
