@@ -1,211 +1,209 @@
-# program libraries
 import numpy as np
-import matplotlib.pyplot as matplt
-import matplotlib.image as matimg
+import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
 import random
 
-# loads my maze image and sisplay onscreen
-imageOfMyMaze = matimg.imread("maze.png")
+# Load the maze image
+imageOfMaze = mpimg.imread("maze.png")
 
-matplt.imshow(imageOfMyMaze)
-matplt.title("Starting Maze")
+# Display the original image
+plt.imshow(imageOfMaze)
+plt.title("Original Maze")
+# Check the image dimensions
+#print("Image dimensions:", imageOfMaze.shape)
 
-print("Image Dimensions:", imageOfMyMaze.shape)
 
-# Convert maze image into ones and zeroes
+
+# Create an empty 21 x 21 maze
 myMaze = np.zeros((21, 21), dtype=int)
 
+# Convert the image into walls and paths
 for row in range(21):
-    for column in range(21):
+    for col in range(21):
 
-        pixel = imageOfMyMaze[row * 10 + 5, column * 10 + 5]
+        # Get the centre pixel of each square
+        pixel = imageOfMaze[row * 10 + 5, col * 10 + 5]
 
         if pixel[0] > 0.5:
-            myMaze[row][column] = 1
+            myMaze[row][col] = 1  # Open path
         else:
-            myMaze[row][column] = 0
+            myMaze[row][col] = 0  # Wall
 
-
-print("Maze")
+# Display the maze in the terminal
+print("\n \n")
+print("MAZE \n")
 
 for row in myMaze:
     print(row)
 
-matplt.imshow(myMaze, cmap="gray")
-matplt.title("21 X 21 Maze")
-matplt.show()
+plt.imshow(myMaze, cmap="gray")
+plt.title("Original Maze")
+plt.show()
+# Find the entrance and exit
+start = None
+end = None
 
-# Locate the entrance and exit of the maze
-starting = None
-ending = None
+for col in range(21):
 
-for column in range(21):
-    if myMaze[0][column] == 1:
-        starting = (0, column)
+    # Check the top row for the entrance
+    if myMaze[0][col] == 1:
+        start = (0, col)
 
-    if myMaze[20][column] == 1:
-        ending = (20, column)
+    # Check the bottom row for the exit
+    if myMaze[20][col] == 1:
+        end = (20, col)
+print("\n")
+print("Entrance:", start)
+print("Exit:", end)
 
-print("Entrance:", starting)
-print("Exit:", ending)
-
-
-# Track movements
+# Find valid movements from the robot's current position
 def possible_moves(position):
-    
-    row, column = position
 
-    navigation = [
-        (row - 1, column),
-        (row + 1, column),
-        (row, column - 1),
-        (row, column + 1)]
+    row, col = position
 
-    movements = []
+    directions = [
+        (row - 1, col),  # Up
+        (row + 1, col),  # Down
+        (row, col - 1),  # Left
+        (row, col + 1)   # Right
+    ]
 
-    for r, c in navigation:
+    moves = []
+
+    for r, c in directions:
+
+        # Check that the square is inside the maze
         if 0 <= r < 21 and 0 <= c < 21:
+
+            # Check that the square is not a wall
             if myMaze[r][c] == 1:
-                movements.append((r, c))
+                moves.append((r, c))
 
-    return movements
-
-print("Starting location:", starting)
-print("Possible movements:", possible_moves(starting))
+    return moves
 
 
+print("Starting position:", start)
+print("Possible moves:", possible_moves(start))
+print("\n")
+
+# Backtracking algorithm
 def backtracking():
 
-    startingStack = [starting]
-    visitingStack = [starting]
+    stack = [start]
+    visited = [start]
 
-    while len(startingStack) > 0:
-        present = startingStack[-1]
+    while len(stack) > 0:
 
-        if present == ending:
-            return True, visitingStack
+        current = stack[-1]
 
+        # Check if the exit has been reached
+        if current == end:
+            return True, visited
 
-        movements = possible_moves(present)
+        moves = possible_moves(current)
         found = False
 
-        for move in movements:
+        for move in moves:
 
-            if move not in visitingStack:
-                startingStack.append(move)
-                visitingStack.append(move)
+            if move not in visited:
+                stack.append(move)
+                visited.append(move)
                 found = True
                 break
 
+        # Go backwards if no new movement is possible
         if found == False:
-            startingStack.pop()
+            stack.pop()
 
-    return False, visitingStack
+    return False, visited
 
 
-def display_maze(visited):
+# Display the squares visited by the robot
+def show_maze(visited):
 
-    photo = myMaze.copy()
+    picture = myMaze.copy()
 
-    for row, column in visited:
-        photo[row][column] = 2
+    for row, col in visited:
+        picture[row][col] = 2
 
-    matplt.imshow(photo, cmap="viridis", vmin=0, vmax=2)
-    matplt.title("Backtracking - Visited Squares")
-    matplt.show()
+    plt.imshow(picture, cmap="viridis", vmin=0, vmax=2)
+    plt.title("Visited Squares in yellow")
+    plt.show()
 
+##show_maze(visited)
+
+
+# Las Vegas algorithm
 def las_vegas():
 
-    present = starting
-    visited = [starting]
+    current = start
+    visited = [start]
     steps = 0
 
     while steps < 200:
 
-        if present == ending:
+        # Check if the robot reached the exit
+        if current == end:
             return True, visited
 
-        movements = possible_moves(present)
+        # Find valid movements
+        moves = possible_moves(current)
 
-        if len(movements) == 0:
+        # Stop if there are no possible movements
+        if len(moves) == 0:
             break
 
-        present = random.choice(movements)
+        # Randomly select a movement
+        current = random.choice(moves)
 
-        visited.append(present)
+        # Record the movement
+        visited.append(current)
 
         steps = steps + 1
 
-    return present == ending, visited
+    return current == end, visited
+# Test Las Vegas 10,000 times
+def test_las_vegas():
+
+    successful_runs = 0
+
+    for run in range(10000):
+
+        success, visited = las_vegas()
+
+        if success == True:
+            successful_runs = successful_runs + 1
+
+    success_rate = (successful_runs / 10000) * 100
+
+    print("Total runs:", 10000)
+    print("Successful runs:", successful_runs)
+    print("Success rate:", success_rate, "%")
 
 
 
-# User interaction, get user to choose an algorithm
+
+# Ask the user to choose an algorithm
 print("1. Backtracking")
 print("2. Las Vegas")
 
-userChoice = input("Please choose an algorithm: ")
+choice = input("Select one of the above algorithms: ")
 
-if userChoice == "1":
+print("\n")
+
+if choice == "1":
     success, visited = backtracking()
     print("Backtracking success:", success)
     print("Squares visited:", len(visited))
-    display_maze(visited)
+    show_maze(visited)
 
-elif userChoice == "2":
-    success, visited = las_vegas()  
+elif choice == "2":
+    success, visited = las_vegas()
     print("Las Vegas success:", success)
     print("Steps taken:", len(visited) - 1)
-    print("Unique squares visited: ", len(set(visited)))
-    display_maze(visited)
+    print("Unique squares visited:", len(set(visited)))
+    show_maze(visited)
 
 else:
-    print("invalid choice, please choose option 1 or 2")
+    print("Invalid choice")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
